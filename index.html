@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>شركة النقل — نمط مؤسسي (تصميم مثل المراعي) — الصفحة الرئيسية</title>
+
+<!-- Fonts (Google) -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#16315a;
+    --card:#ffffff;
+    --muted:#1d4494;
+    --brand:#0b5ea8;     /* corporate blue */
+    --accent:#18a058;    /* green accent */
+    --neon: rgba(24,162,88,0.12);
+    --glass: rgba(10, 110, 164, 0.65);
+    --dark:#0b1720;
+    --shadow: 0 10px 30px rgba(12, 60, 163, 0.445);
+    --container:1200px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .container{width:92%;max-width:var(--container);margin:0 auto}
+
+  /* NAV */
+  nav.topbar{position:fixed;left:0;right:0;top:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(6px);border-bottom:1px solid #e6eef6;z-index:1000}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;gap:12px;align-items:center}
+  .brand .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--brand),#0a9bd6);box-shadow:0 6px 18px rgba(11,23,32,0.08);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px}
+  .brand .title{font-weight:800;font-family:'Inter',sans-serif}
+  .nav-links{display:flex;gap:18px;align-items:center}
+  .nav-links a{padding:8px 10px;border-radius:8px;font-weight:600;color:var(--dark)}
+  .nav-links a:hover{background:var(--neon)}
+  .lang-toggle{cursor:pointer;padding:8px 10px;border-radius:8px;border:1px solid #e6eef6;background:#fff}
+
+  /* mobile menu button */
+  .menu-btn{display:none;font-size:22px;cursor:pointer;padding:8px}
+
+  /* HERO with skew wrapper */
+  .skew-wrap{transform:skewY(-4deg);overflow:hidden}
+  .skew-inner{transform:skewY(4deg);padding:110px 0 90px;background:linear-gradient(180deg,#ffffff,#f0f6fb)}
+  header.hero{display:flex;align-items:center;gap:30px}
+  .hero-left{flex:1}
+  .hero-right{flex:1;display:flex;align-items:center;justify-content:center}
+  .hero h1{font-size:42px;margin:0;color:var(--brand);font-weight:800}
+  .hero p{margin:14px 0;color:var(--muted);max-width:640px;line-height:1.6}
+  .hero .cta{display:flex;gap:12px;margin-top:18px}
+  .btn{padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+  .btn.primary{background:var(--brand);color:#fff;box-shadow:0 8px 24px rgba(11,94,168,0.14)}
+  .btn.ghost{background:transparent;border:1px solid #d7eaf7;color:var(--brand)}
+
+  /* Hero visual card */
+  .visual-card{width:100%;max-width:460px;background:linear-gradient(180deg,#fff,#f9feff);border-radius:16px;padding:18px;box-shadow:var(--shadow);border:1px solid #e6eef7}
+  .truck-illu{width:100%;height:220px;background:linear-gradient(135deg,#e6f7ff,#fff);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--brand);font-size:20px}
+
+  /* services section skewed */
+  section.services-skew{transform:skewY(-4deg);margin-top:40px}
+  section.services{transform:skewY(4deg);padding:70px 0;background:linear-gradient(180deg,#fff,#f8fbff);border-top:1px solid #eef6fb}
+  .services h2{color:var(--brand);font-size:28px;margin:0 0 18px;font-weight:800;text-align:center}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+  .card-service{background:var(--card);padding:18px;border-radius:12px;border:1px solid #eef4f8;box-shadow:0 8px 20px rgba(11,23,32,0.04);text-align:center}
+  .card-service h3{margin:8px 0;color:var(--dark)}
+  .card-service p{color:var(--muted);font-size:14px}
+
+  /* split section (about + stats) skewed */
+  .split-skew{transform:skewY(-4deg);margin-top:0}
+  .split-inner{transform:skewY(4deg);display:flex;gap:28px;padding:70px 0;align-items:center}
+  .about{flex:1;background:linear-gradient(180deg,#fff,#fbfeff);padding:28px;border-radius:12px;border:1px solid #eef4f8}
+  .about h3{color:var(--brand);margin-top:0}
+  .stats{width:320px;background:linear-gradient(180deg,#0b5ea8,#0a7fc0);color:#fff;padding:20px;border-radius:12px}
+  .stats .num{font-size:28px;font-weight:800}
+
+  /* products (cards) skewed */
+  .prod-skew{transform:skewY(-4deg);margin-top:20px}
+  .prod-inner{transform:skewY(4deg);padding:70px 0}
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .prod-card{background:linear-gradient(180deg,#fff,#f7fbff);border-radius:12px;padding:16px;border:1px solid #e8f2fb;box-shadow:var(--shadow);text-align:center}
+  .prod-card .img{height:140px;background:linear-gradient(135deg,#f1f8ff,#ffffff);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--brand);font-weight:800}
+
+  /* investors + careers */
+  .two-cols{display:flex;gap:20px}
+  .panel{flex:1;background:var(--card);padding:18px;border-radius:12px;border:1px solid #eef4f8}
+  .panel h4{margin-top:0;color:var(--brand)}
+
+  /* contact footer skewed */
+  .contact-skew{transform:skewY(-4deg);margin-top:30px}
+  .contact-inner{transform:skewY(4deg);padding:60px 0;background:linear-gradient(180deg,#fff,#f6fbff);border-top:1px solid #eef6fb}
+  .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+
+  footer.site-footer{padding:22px 0;text-align:center;border-top:1px solid #e9f2fa;margin-top:40px;color:var(--muted)}
+
+  /* responsive */
+  @media(max-width:1000px){
+    .service-grid,.prod-grid{grid-template-columns:1fr 1fr}
+    .split-inner{flex-direction:column}
+    .two-cols{flex-direction:column}
+    .contact-grid{grid-template-columns:1fr}
+    header.hero{flex-direction:column}
+    .hero-right{width:100%}
+  }
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    .service-grid,.prod-grid{grid-template-columns:1fr}
+    .hero h1{font-size:28px}
+    .hero p{font-size:15px}
+  }
+
+  /* small helpers */
+  .muted{color:var(--muted)}
+  .center{text-align:center}
+  .gap{height:18px}
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="topbar" role="navigation" aria-label="Topbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" id="brandLogo">TN</div>
+        <div>
+          <div class="title" id="brandTitle">شركة النقل القومية</div>
+          <div class="muted" style="font-size:12px">Logistics & Transport</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="menu-btn" id="menuBtn">☰</div>
+        <div class="nav-links" id="navLinks">
+          <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+          <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+          <a href="#products" data-ar="المنتجات" data-en="Products">المنتجات</a>
+          <a href="#investors" data-ar="المستثمرون" data-en="Investors">المستثمرون</a>
+          <a href="#careers" data-ar="التوظيف" data-en="Careers">التوظيف</a>
+          <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+        </div>
+
+        <div class="lang-toggle" id="langToggle" title="تبديل اللغة">En</div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO (skew wrapper) -->
+    <div class="skew-wrap" id="home" style="margin-top:64px">
+      <div class="skew-inner">
+        <div class="container">
+          <header class="hero">
+            <div class="hero-left">
+              <h1 id="heroTitle">حلــول نـــقــل متطورّة وموثوقة</h1>
+              <p id="heroSub">نقدّم خدمات نقل مخصّصة للشركات والمؤسسات — أسطول حديث، تتبّع آني، وإدارة عميل متكاملة لسهولة التشغيل.</p>
+
+              <div class="cta">
+                <button class="btn primary" id="ctaBook">اطلب عرض سعر</button>
+                <button class="btn ghost" id="ctaContact">تواصل معنا</button>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="visual-card" aria-hidden="true">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <div style="font-weight:800;color:var(--brand)">أسطول 2025</div>
+                  <div style="font-size:12px;color:var(--muted)">GPS / Cold Chain</div>
+                </div>
+                <div class="truck-illu">📦 🚚  شاحنة ذكية</div>
+                <div style="display:flex;gap:10px;margin-top:12px;justify-content:space-between">
+                  <div class="muted" style="font-size:13px">التوفر: فوري</div>
+                  <div style="font-weight:800;color:var(--accent)">تغطية وطنية</div>
+                </div>
+              </div>
+            </div>
+          </header>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES (skewed section) -->
+    <section class="services-skew" id="services">
+      <div class="services">
+        <div class="container">
+          <h2 id="servicesTitle">خدماتنا</h2>
+          <div class="service-grid">
+            <div class="card-service" data-ar-title="نقل بضائع عامة" data-en-title="General Cargo">
+              <div style="font-size:28px;color:var(--brand)">🚛</div>
+              <h3 class="svc-title">نقل بضائع عامة</h3>
+              <p class="muted">نقل آمن وسريع لبضائع الشركات والمخازن.</p>
+            </div>
+
+            <div class="card-service">
+              <div style="font-size:28px;color:var(--brand)">❄️</div>
+              <h3 class="svc-title">نقل مبرد</h3>
+              <p class="muted">سلسلة تبريد كاملة للمنتجات الحساسة.</p>
+            </div>
+
+            <div class="card-service">
+              <div style="font-size:28px;color:var(--brand)">🏗️</div>
+              <h3 class="svc-title">نقل معدات ثقيلة</h3>
+              <p class="muted">شاحنات ومعدات مناسبة للمواقع والمشروعات.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + STATS (skewed) -->
+    <div class="split-skew">
+      <div class="split-inner container">
+        <div class="about">
+          <h3 id="aboutTitle">عن الشركة</h3>
+          <p id="aboutText" class="muted">نحن شركة رائدة في قطاع النقل، نركّز على الجودة والالتزام بالمواعيد ونقدّم حلول متكاملة عبر تكنولوجيا حديثة لعملائنا.</p>
+
+          <ul style="margin-top:12px">
+            <li class="muted">تتبّع لحظي للشحنات</li>
+            <li class="muted">نظام إدارة الطلبات للشركات</li>
+            <li class="muted">شراكات لوجستية وإمدادات</li>
+          </ul>
+        </div>
+
+        <aside class="stats">
+          <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+            <div>
+              <div class="num">120+</div>
+              <div class="muted">شريك / عميل</div>
+            </div>
+            <div>
+              <div class="num">2500+</div>
+              <div class="muted">عملية نقل ناجحة</div>
+            </div>
+            <div>
+              <div class="num">15</div>
+              <div class="muted">مركبة مبردة</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- PRODUCTS (skewed) -->
+    <div class="prod-skew" id="products">
+      <div class="prod-inner container">
+        <h2 style="text-align:center;color:var(--brand);margin:0 0 18px" id="productsTitle">أنظمة وخدمات منصة النقل</h2>
+        <div class="prod-grid">
+          <div class="prod-card">
+            <div class="img">لوحة إدارة الشحن</div>
+            <h3 style="margin-top:12px">TMS — نظام إدارة النقل</h3>
+            <p class="muted">لوحة مركزية لإدارة الرحلات والفواتير وتتبع المركبات.</p>
+          </div>
+
+          <div class="prod-card">
+            <div class="img">API & Integrations</div>
+            <h3 style="margin-top:12px">تكامل API</h3>
+            <p class="muted">ربط سهل مع أنظمة ERP والمتاجر الإلكترونية.</p>
+          </div>
+
+          <div class="prod-card">
+            <div class="img">Driver App</div>
+            <h3 style="margin-top:12px">تطبيق السائق</h3>
+            <p class="muted">تتبع مسار، توقيع رقمي، وإثبات التسليم.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVESTORS / CAREERS -->
+    <div style="padding:30px 0">
+      <div class="container two-cols">
+        <div class="panel" id="investors">
+          <h4>المستثمرون</h4>
+          <p class="muted">نبحث عن شركاء استراتيجيين لتوسيع عملياتنا في الخليج والشرق الأوسط. للمستثمرين يرجى التواصل عبر البريد أو الهاتف.</p>
+          <p style="margin-top:12px"><strong>contact@transport.example</strong></p>
+        </div>
+
+        <div class="panel" id="careers">
+          <h4>التوظيف</h4>
+          <p class="muted">نطمح لضم كفاءات في مجالات التطوير والتشغيل واللوجستيات. أرسل سيرتك إلى HR@transport.example</p>
+          <div style="margin-top:12px"><strong>مواقع شاغرة: مطور Frontend — مهندس نظم — مشرف ميداني</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT (skewed) -->
+    <div class="contact-skew" id="contact">
+      <div class="contact-inner">
+        <div class="container">
+          <h2 style="text-align:center;color:var(--brand);margin:0 0 18px" id="contactTitle">تواصل معنا</h2>
+          <div class="contact-grid">
+            <div>
+              <p class="muted">للاستفسارات التجارية والتقنية، يرجى ملء النموذج أو التواصل عبر القنوات التالية:</p>
+              <ul>
+                <li class="muted">هاتف: +971 50 000 0000</li>
+                <li class="muted">إيميل: contact@transport.example</li>
+                <li class="muted">العنوان: دبي — المنطقة الصناعية</li>
+              </ul>
+
+              <div style="margin-top:18px">
+                <form id="contactForm">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <input name="name" placeholder="الاسم" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef7" />
+                    <input name="phone" placeholder="الجوال" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef7" />
+                  </div>
+                  <textarea name="msg" placeholder="رسالتك" style="width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid #e6eef7"></textarea>
+                  <button type="submit" class="btn primary" style="margin-top:10px">أرسل</button>
+                </form>
+              </div>
+            </div>
+
+            <aside style="background:linear-gradient(180deg,#eef8ff,#fff);padding:18px;border-radius:12px;border:1px solid #e6f2fb">
+              <div style="font-weight:800;color:var(--brand);margin-bottom:8px">مواقعنا</div>
+              <div class="muted">دبي — أبوظبي — الشارقة — عجمان</div>
+              <div style="height:12px"></div>
+              <div style="background:#2c3f36;border-radius:8px;padding:12px;font-weight:700;color:var(--accent)">حجز سريع: اطلب عرض سعر الآن</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container center">
+      &copy; 2025 TransportCo — All rights reserved
+    </div>
+  </footer>
+
+<script>
+  // LANG SWITCHER (Arabic / English)
+  const langToggle = document.getElementById('langToggle');
+  let lang = 'ar'; // default Arabic
+
+  const translations = {
+    ar: {
+      nav: ['الرئيسية','الخدمات','المنتجات','المستثمرون','التوظيف','تواصل'],
+      brandTitle: 'شركة النقل القومية',
+      heroTitle: 'حلــول نـــقــل متطورّة وموثوقة',
+      heroSub: 'نقدّم خدمات نقل مخصّصة للشركات والمؤسسات — أسطول حديث، تتبّع آني، وإدارة عميل متكاملة لسهولة التشغيل.',
+      servicesTitle: 'خدماتنا',
+      aboutTitle: 'عن الشركة',
+      aboutText: 'نحن شركة رائدة في قطاع النقل، نركّز على الجودة والالتزام بالمواعيد ونقدّم حلول متكاملة عبر تكنولوجيا حديثة لعملائنا.',
+      productsTitle: 'أنظمة وخدمات منصة النقل',
+      contactTitle: 'تواصل معنا'
+    },
+    en: {
+      nav: ['Home','Services','Products','Investors','Careers','Contact'],
+      brandTitle: 'National Transport Co.',
+      heroTitle: 'Advanced & Reliable Transport Solutions',
+      heroSub: 'We provide tailored transport services for businesses — modern fleet, live tracking, and full client management.',
+      servicesTitle: 'Our Services',
+      aboutTitle: 'About Us',
+      aboutText: 'We are a leading transport company focused on punctuality, safety and integrated logistics solutions powered by modern technology.',
+      productsTitle: 'Platform Systems & Services',
+      contactTitle: 'Contact Us'
+    }
+  };
+
+  function applyLang(to){
+    const t = translations[to];
+    // nav links
+    document.querySelectorAll('#navLinks a').forEach((a,i)=>{
+      a.textContent = t.nav[i] || a.textContent;
+    });
+    document.getElementById('brandTitle').textContent = t.brandTitle;
+    document.getElementById('heroTitle').textContent = t.heroTitle;
+    document.getElementById('heroSub').textContent = t.heroSub;
+    document.getElementById('servicesTitle').textContent = t.servicesTitle;
+    document.getElementById('aboutTitle').textContent = t.aboutTitle;
+    document.getElementById('aboutText').textContent = t.aboutText;
+    document.getElementById('productsTitle').textContent = t.productsTitle;
+    document.getElementById('contactTitle').textContent = t.contactTitle;
+
+    // direction
+    const html = document.documentElement;
+    if(to === 'en'){
+      html.lang = 'en'; html.dir = 'ltr';
+      langToggle.textContent = 'ع';
+      // flip layout minor adjustments (for simplicity: body text-align)
+      document.body.style.fontFamily = "'Inter', sans-serif";
+    } else {
+      html.lang = 'ar'; html.dir = 'rtl';
+      langToggle.textContent = 'En';
+      document.body.style.fontFamily = "'Cairo', sans-serif";
+    }
+    lang = to;
+  }
+
+  langToggle.addEventListener('click', ()=> {
+    const next = (lang === 'ar') ? 'en' : 'ar';
+    applyLang(next);
+  });
+
+  // mobile menu toggle
+  document.getElementById('menuBtn').addEventListener('click', ()=>{
+    const links = document.getElementById('navLinks');
+    links.style.display = (links.style.display === 'flex') ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.background = '#fff';
+    links.style.padding = '12px';
+    links.style.borderRadius = '8px';
+    links.style.boxShadow = 'var(--shadow)';
+  });
+
+  // contact form (local)
+  document.getElementById('contactForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    alert(lang === 'ar' ? 'تم إرسال الرسالة (محلياً).' : 'Message sent (local).');
+    e.target.reset();
+  });
+
+  // smooth scroll for anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+
+  // init language according to html dir
+  applyLang('ar');
+
+</script>
+</body>
+</html>
